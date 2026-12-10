@@ -1,0 +1,19 @@
+data:
+  url: "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip"
+  archive_name: "bank-marketing.zip"
+  csv_name: "bank-additional-full.csv"
+  target: "y"
+  drop_columns: ["duration"]
+training:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+  scoring: "f1"
+models:
+  logistic_regression: {max_iter: 1500}
+  decision_tree: {max_depth: 12, min_samples_split: 10}
+  random_forest: {n_estimators: 150, max_depth: 18, min_samples_split: 5}
+  gradient_boosting: {n_estimators: 100, learning_rate: 0.05, max_depth: 3}
+paths:
+  raw_data: "data/raw"
+  outputs: "outputs"
